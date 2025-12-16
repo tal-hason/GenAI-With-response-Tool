@@ -1,0 +1,53 @@
+{
+  "template": "technical",
+  "insights": {
+    "generalState": {
+      "description": "System health is DEGRADED due to persistent authentication failures in the Build Status Updater mechanism and CPaaS API user inaccessibility. While core Kargo promotions and CI syncs are proceeding, reporting mechanisms are severely compromised.",
+      "severity": "High",
+      "healthStatus": "Degraded"
+    },
+    "technicalMetrics": {
+      "eventVolume": {
+        "totalEvents": 2106,
+        "sampleWindow": "2025-12-09 to 2025-12-16"
+      },
+      "componentHealth": {
+        "KargoPromotions": {
+          "status": "Healthy",
+          "recentSuccesses": [
+            "v4.17.38",
+            "v4.20.3",
+            "kubevirt-plugin-v4.99"
+          ]
+        },
+        "CIBridges": {
+          "status": "Operational",
+          "activeStreams": [
+            "v4-19",
+            "v4-21"
+          ]
+        },
+        "BuildStatusUpdater": {
+          "status": "Critical",
+          "failureRate": "~50% (based on sample)",
+          "target": "Jenkins CPaaS API",
+          "errorType": "401 Unauthorized"
+        }
+      },
+      "deploymentMetrics": {
+        "environment": "cpaas-poc.r6c9.p1.openshiftapps.com",
+        "pipelineLatency": "Stable",
+        "infrastructure": "OpenShift Virtualization CPaaS"
+      },
+      "errorAnalysis": {
+        "topError": "401 Client Error: Unauthorized",
+        "secondaryIssues": [
+          "Stale Commit Warnings (v4-17)",
+          "Drift State Sync Latency"
+        ],
+        "rootCause": "Service Account/Token Expiry or User Deletion"
+      }
+    }
+  },
+  "timestamp": "2025-12-16T13:09:29.046Z"
+}

@@ -67,12 +67,14 @@ graph TB
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd GenAI-With-response-Tool
 ```
 
-2. Set up the backend:
+1. Set up the backend:
+
 ```bash
 cd backend
 npm install
@@ -80,7 +82,8 @@ cp .env.example .env
 # Edit .env and add your GEMINI_API_KEY
 ```
 
-3. Set up the frontend:
+1. Set up the frontend:
+
 ```bash
 cd ../frontend
 npm install
@@ -91,20 +94,22 @@ cp .env.example .env
 ### Running the Application
 
 1. Start the backend server:
+
 ```bash
 cd backend
 npm run dev
 # Server runs on http://localhost:3000
 ```
 
-2. Start the frontend (in a new terminal):
+1. Start the frontend (in a new terminal):
+
 ```bash
 cd frontend
 npm run dev
 # Frontend runs on http://localhost:5173
 ```
 
-3. Open your browser and navigate to `http://localhost:5173`
+1. Open your browser and navigate to `http://localhost:5173`
 
 ## Configuration
 
@@ -119,11 +124,13 @@ cp .env.example .env
 ```
 
 Required variables:
+
 - `GEMINI_API_KEY` - Your Gemini API key (required)
 - `DATA_SOURCE_URL` - Generic data source URL with full endpoint path (required for generic data source mode)
   - Example: `https://api.example.com/notifications` (must include the endpoint path)
 
 Optional variables:
+
 - `PORT` - Server port (default: 3000)
 - `GEMINI_MODEL` - Model name (default: gemini-3-pro-preview)
 - `DATA_SOURCE_PARAMS` - Query parameters for data source, format: "key1=value1&key2=value2" (e.g., "days=7")
@@ -143,18 +150,19 @@ cp .env.example .env
 ```
 
 Optional variables:
-- `VITE_API_URL` - Backend API URL (default: http://localhost:3000)
+
+- `VITE_API_URL` - Backend API URL (default: <http://localhost:3000>)
 
 ## Usage
 
 1. Select a template type (executive, technical, mixed, or bundle-flow)
-2. Choose input mode:
+1. Choose input mode:
    - **Generic Data Source Mode**: Uses `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from backend environment
    - **Decoupled Mode**: Use a data ID from `/api/data` endpoint
    - **Direct Mode**: Provide JSON data directly
-3. Click "Generate Insights"
-4. Wait for the AI to process and return results
-5. View the formatted results in the UI
+1. Click "Generate Insights"
+1. Wait for the AI to process and return results
+1. View the formatted results in the UI
 
 ## API Documentation
 
@@ -163,6 +171,7 @@ Optional variables:
 Generate insights using AI with function calling.
 
 **Request Body (Decoupled Mode - Recommended):**
+
 ```json
 {
   "template": "executive",
@@ -171,15 +180,18 @@ Generate insights using AI with function calling.
 ```
 
 **Request Body (Generic Data Source Mode - Uses Environment Variables):**
+
 ```json
 {
   "template": "executive"
 }
 ```
+
 Note: Generic data source mode uses `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from backend environment.
 Example: `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE_PARAMS="days=7"`
 
 **Request Body (Coupled Mode - Direct Input):**
+
 ```json
 {
   "template": "executive",
@@ -188,6 +200,7 @@ Example: `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -206,6 +219,7 @@ Example: `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE
 Store input data and get a data ID for later use (decoupled mode).
 
 **Request Body:**
+
 ```json
 {
   "inputData": [{"id": 1, "value": 100}],
@@ -214,6 +228,7 @@ Store input data and get a data ID for later use (decoupled mode).
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -229,6 +244,7 @@ Store input data and get a data ID for later use (decoupled mode).
 Health check endpoint with detailed component status.
 
 **Response:**
+
 ```json
 {
   "status": "healthy",
@@ -247,6 +263,7 @@ Health check endpoint with detailed component status.
 Application metrics endpoint.
 
 **Response:**
+
 ```json
 {
   "requests": {
@@ -273,16 +290,16 @@ Application metrics endpoint.
 ## How It Works
 
 1. **Data Fetching**: Backend fetches data from the configured data source (using `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from environment, or from request body)
-2. **Prompt Building**: System builds a prompt with the fetched data and instructions
-3. **Function Declaration**: A function declaration is created with the expected schema
-4. **AI Generation**: Gemini API is called with the prompt and function declaration
-5. **Function Call Extraction**: The response is parsed to extract function calls
-6. **Validation**: Function call arguments are validated against the schema
-7. **Storage**: Validated results are saved and returned to the frontend
+1. **Prompt Building**: System builds a prompt with the fetched data and instructions
+1. **Function Declaration**: A function declaration is created with the expected schema
+1. **AI Generation**: Gemini API is called with the prompt and function declaration
+1. **Function Call Extraction**: The response is parsed to extract function calls
+1. **Validation**: Function call arguments are validated against the schema
+1. **Storage**: Validated results are saved and returned to the frontend
 
 ## Project Structure
 
-```
+```Bash
 GenAI-With-response-Tool/
 ├── backend/           # Express backend service
 │   ├── src/
@@ -314,41 +331,6 @@ GenAI-With-response-Tool/
 │   └── MONITORING.md
 └── README.md
 ```
-
-## Troubleshooting
-
-### Backend won't start
-
-- Check that `GEMINI_API_KEY` is set in `.env`
-- Verify Node.js version is >= 18.0.0
-- Check if port 3000 is already in use
-
-### Frontend can't connect to backend
-
-- Verify backend is running on port 3000
-- Check `VITE_API_URL` in frontend `.env`
-- Check browser console for CORS errors
-
-### AI doesn't call the function
-
-- Check system instructions in the prompt
-- Verify function declaration is correctly formatted
-- Check Gemini API response in backend logs
-- Fallback JSON parsing will attempt to extract JSON from text
-
-### Validation errors
-
-- Ensure template matches the expected schema
-- Check that insights object contains required fields
-- Review validation error messages in the response
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-MIT License - see LICENSE file for details
 
 ## Example Usage
 
@@ -391,6 +373,7 @@ console.log(result.insights);
 **Problem**: Backend server fails to start
 
 **Solutions**:
+
 - Check that `GEMINI_API_KEY` is set in `.env`
 - Verify Node.js version is >= 18.0.0: `node --version`
 - Check if port 3000 is already in use: `lsof -i :3000`
@@ -401,6 +384,7 @@ console.log(result.insights);
 **Problem**: Frontend shows connection errors
 
 **Solutions**:
+
 - Verify backend is running on port 3000
 - Check `VITE_API_URL` in frontend `.env` matches backend URL
 - Check browser console for CORS errors
@@ -411,6 +395,7 @@ console.log(result.insights);
 **Problem**: AI returns text instead of calling function
 
 **Solutions**:
+
 - Check system instructions in prompt building
 - Verify function declaration is correctly formatted
 - Check Gemini API response in backend logs
@@ -422,6 +407,7 @@ console.log(result.insights);
 **Problem**: Function call arguments fail validation
 
 **Solutions**:
+
 - Ensure template matches the expected schema
 - Check that insights object contains required fields for template
 - Review validation error messages in the response
@@ -432,6 +418,7 @@ console.log(result.insights);
 **Problem**: Requests timeout before completion
 
 **Solutions**:
+
 - Increase timeout in frontend API client (default: 5 minutes)
 - Check network connectivity
 - Verify data source service is accessible (check `DATA_SOURCE_URL` configuration)
@@ -442,10 +429,10 @@ console.log(result.insights);
 Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a Pull Request
+1. Create a feature branch
+1. Make your changes
+1. Test thoroughly
+1. Submit a Pull Request
 
 ## License
 
@@ -507,4 +494,3 @@ See [Monitoring Guide](docs/MONITORING.md) for details.
 - [Function Calling Guide](https://ai.google.dev/gemini-api/docs/function-calling)
 - [Gemini 3 Developer Guide](https://ai.google.dev/gemini-api/docs/gemini-3)
 - [Medium Article](#) (Coming soon)
-
