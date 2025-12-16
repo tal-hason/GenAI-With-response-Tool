@@ -149,9 +149,6 @@ app.use('/api', apiRouter);
 // Metrics routes
 app.use('/metrics', metricsRouter);
 
-// Error handling middleware (must be last)
-app.use(errorHandler);
-
 // 404 handler (must be before error handler)
 app.use((req, res) => {
   res.status(404).json({
@@ -161,6 +158,9 @@ app.use((req, res) => {
     path: req.path
   });
 });
+
+// Error handling middleware (must be last)
+app.use(errorHandler);
 
 // Start server
 app.listen(PORT, () => {

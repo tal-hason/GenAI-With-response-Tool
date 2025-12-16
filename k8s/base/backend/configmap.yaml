@@ -9,4 +9,6 @@ data:
   PORT: "3000"
   GEMINI_MODEL: "gemini-3-pro-preview"
   LOG_LEVEL: "INFO"
-
+  # Generic data source configuration (used when no inputData or dataSource provided)
+  # Example: "days=7" or "days=7&filter=active"
+  DATA_SOURCE_PARAMS: "days=7"

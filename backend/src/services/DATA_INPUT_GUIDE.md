@@ -133,16 +133,15 @@ Provide data directly in the dataSource config:
 
 ### 5. Legacy Mode (Backward Compatibility)
 
-For backward compatibility, the old `days` parameter still works:
+For generic data source mode, simply omit dataId, inputData, and dataSource:
 
 ```json
 {
-  "template": "executive",
-  "days": 7
+  "template": "executive"
 }
 ```
 
-This will use the `NOTIFICATION_SERVICE_URL` environment variable and fetch from `/notifications?days=7`.
+This will use the `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` environment variables (e.g., `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE_PARAMS="days=7"`).
 
 ## Data Format
 

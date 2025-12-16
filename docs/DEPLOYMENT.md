@@ -76,18 +76,20 @@ podman push ${REGISTRY}genai-poc-frontend:${VERSION}
 **Backend Secrets:**
 
 ```bash
+# Note: DATA_SOURCE_URL must include the full endpoint path (e.g., /notifications)
 kubectl create secret generic genai-poc-backend-secrets \
   --from-literal=GEMINI_API_KEY=your-api-key-here \
-  --from-literal=NOTIFICATION_SERVICE_URL=https://your-service.com \
+  --from-literal=DATA_SOURCE_URL=https://your-data-source.com/api/endpoint \
   --namespace=your-namespace
 ```
 
 **For OpenShift:**
 
 ```bash
+# Note: DATA_SOURCE_URL must include the full endpoint path (e.g., /notifications)
 oc create secret generic genai-poc-backend-secrets \
   --from-literal=GEMINI_API_KEY=your-api-key-here \
-  --from-literal=NOTIFICATION_SERVICE_URL=https://your-service.com \
+  --from-literal=DATA_SOURCE_URL=https://your-data-source.com/api/endpoint \
   -n your-project
 ```
 

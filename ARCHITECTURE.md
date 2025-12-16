@@ -26,15 +26,16 @@ Function calling provides a solution by:
 
 ### Backend Services
 
-#### 1. Notification Fetcher Service
+#### 1. Data Fetcher Service
 
-**File**: `backend/src/services/notification-fetcher.ts`
+**File**: `backend/src/services/data-fetcher.ts`
 
-Responsible for fetching real-time notification data from an external API.
+Responsible for fetching data from various sources (HTTP, JSON, file, inline).
 
-- Fetches notifications for a specified number of days
+- Supports multiple data source types (HTTP, JSON, file, inline)
+- Generic data source mode uses `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from environment
 - Handles HTTP errors gracefully
-- Returns structured notification data
+- Returns structured data in any format
 
 #### 2. Gemini Client Service
 
@@ -87,7 +88,7 @@ Displays generated insights in a formatted view.
 sequenceDiagram
     participant UI as Frontend UI
     participant API as Backend API
-    participant NS as Notification Service
+    participant DS as Data Source Service
     participant GC as Gemini Client
     participant FH as Function Handler
     participant GA as Gemini API
@@ -95,8 +96,8 @@ sequenceDiagram
     UI->>API: POST /api/generate
     Note over API: Start generation
     
-    API->>NS: GET /notifications?days=7
-    NS-->>API: Return notifications array
+    API->>DS: GET <DATA_SOURCE_URL>?<DATA_SOURCE_PARAMS>
+    DS-->>API: Return data array
     
     Note over API: Build prompt with data
     API->>GC: generateContent(prompt, tools)
@@ -123,7 +124,7 @@ sequenceDiagram
 ```mermaid
 graph LR
     subgraph "Phase 1: Data Collection"
-        A[Fetch Notifications] --> B[Format Data Context]
+        A[Fetch Data] --> B[Format Data Context]
     end
     
     subgraph "Phase 2: AI Generation"

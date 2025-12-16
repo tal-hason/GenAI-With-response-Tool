@@ -37,8 +37,12 @@ const router = Router();
  * Request body:
  * - inputData: any (direct JSON input)
  * - dataSource: object (data source configuration)
- * - days: number (legacy support)
  * - ttl: number (time to live in milliseconds, default: 1 hour)
+ * 
+ * GENERIC DATA SOURCE MODE:
+ * - If no inputData or dataSource provided, uses DATA_SOURCE_URL 
+ *   and DATA_SOURCE_PARAMS from environment variables
+ * - DATA_SOURCE_PARAMS format: "key1=value1&key2=value2" (e.g., "days=7")
  * 
  * Response:
  * - success: boolean
@@ -61,7 +65,7 @@ const router = Router();
 router.post('/data', 
   createValidationMiddleware(validateStoreDataRequest),
   asyncHandler(async (req, res) => {
-    const { inputData, dataSource, days, ttl }: StoreDataRequest = req.body;
+    const { inputData, dataSource, ttl }: StoreDataRequest = req.body;
 
     let dataResult: any;
 
@@ -71,23 +75,40 @@ router.post('/data',
     } else if (dataSource) {
       console.log(`📥 Fetching data from source: ${dataSource.type}`);
       dataResult = await fetchData(dataSource as DataSourceConfig);
-    } else if (days !== undefined) {
-      console.log(`📥 Using legacy mode: fetching notifications for last ${days} days...`);
-      const notificationServiceUrl = process.env.NOTIFICATION_SERVICE_URL;
+    } else {
+      // Generic data source mode: use environment variables
+      const dataSourceUrl = process.env.DATA_SOURCE_URL;
+      const dataSourceParams = process.env.DATA_SOURCE_PARAMS;
       
-      if (!notificationServiceUrl) {
+      if (!dataSourceUrl) {
         throw new AppError(
-          'NOTIFICATION_SERVICE_URL environment variable is required for legacy mode',
+          'DATA_SOURCE_URL environment variable is required when no inputData or dataSource is provided',
           'MISSING_ENV_VAR',
           500
         );
       }
       
+      // Parse params from environment (e.g., "days=7" or "days=7&filter=active")
+      const params: Record<string, any> = {};
+      if (dataSourceParams) {
+        const paramPairs = dataSourceParams.split('&');
+        for (const pair of paramPairs) {
+          const [key, value] = pair.split('=');
+          if (key && value) {
+            // Try to parse as number if possible
+            const numValue = Number(value);
+            params[key] = isNaN(numValue) ? value : numValue;
+          }
+        }
+      }
+      
+      console.log(`📥 Using generic data source mode: fetching from ${dataSourceUrl}${dataSourceParams ? ` with params: ${dataSourceParams}` : ''}...`);
+      
       dataResult = await fetchData({
         type: 'http',
-        url: `${notificationServiceUrl}/notifications`,
+        url: dataSourceUrl,
         method: 'GET',
-        params: { days }
+        params: Object.keys(params).length > 0 ? params : undefined
       });
     }
 
@@ -119,8 +140,12 @@ router.post('/data',
  * - template: string
  * - inputData: any (direct JSON input)
  * - dataSource: object (data source configuration)
- * - days: number (legacy support)
  * - dataLabel: string (optional label for prompts)
+ * 
+ * GENERIC DATA SOURCE MODE:
+ * - template: string
+ * - (no other parameters - uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment)
+ * - Example: DATA_SOURCE_URL="https://api.example.com/data", DATA_SOURCE_PARAMS="days=7"
  * 
  * Response:
  * - success: boolean
@@ -139,12 +164,12 @@ router.post('/data',
  *   "dataId": "data-123"
  * }
  * 
- * // Coupled mode (backward compatible)
+ * // Legacy mode (uses environment variables)
  * POST /api/generate
  * {
- *   "template": "executive",
- *   "days": 7
+ *   "template": "executive"
  * }
+ * // Uses NOTIFICATION_SERVICE_URL and NOTIFICATION_DAYS from environment
  * ```
  */
 router.post('/generate',
@@ -154,14 +179,14 @@ router.post('/generate',
       template: req.body.template,
       hasDataSource: !!req.body.dataSource,
       hasInputData: !!req.body.inputData,
-      hasDays: !!req.body.days,
+      hasDataId: !!req.body.dataId,
+      isGenericDataSourceMode: !req.body.dataId && !req.body.inputData && !req.body.dataSource,
       bodyKeys: Object.keys(req.body)
     });
     
     const { 
       template,
       dataId,  // DECOUPLED MODE: Reference to stored data
-      days,     // COUPLED MODE: Legacy support
       dataSource,  // COUPLED MODE: Data source config
       inputData,   // COUPLED MODE: Direct JSON input
       dataLabel = 'Data'
@@ -194,30 +219,41 @@ router.post('/generate',
       } else if (dataSource) {
         console.log(`📥 Using coupled mode: fetching data from source: ${dataSource.type}`);
         inputDataResult = await fetchData(dataSource as DataSourceConfig);
-      } else if (days !== undefined) {
-        console.log(`📥 Using coupled mode (legacy): fetching notifications for last ${days} days...`);
-        const notificationServiceUrl = process.env.NOTIFICATION_SERVICE_URL;
+      } else {
+        // Generic data source mode: use environment variables
+        const dataSourceUrl = process.env.DATA_SOURCE_URL;
+        const dataSourceParams = process.env.DATA_SOURCE_PARAMS;
         
-        if (!notificationServiceUrl) {
+        if (!dataSourceUrl) {
           throw new AppError(
-            'NOTIFICATION_SERVICE_URL environment variable is required for legacy mode',
+            'DATA_SOURCE_URL environment variable is required when no dataId, inputData, or dataSource is provided',
             'MISSING_ENV_VAR',
             500
           );
         }
         
+        // Parse params from environment (e.g., "days=7" or "days=7&filter=active")
+        const params: Record<string, any> = {};
+        if (dataSourceParams) {
+          const paramPairs = dataSourceParams.split('&');
+          for (const pair of paramPairs) {
+            const [key, value] = pair.split('=');
+            if (key && value) {
+              // Try to parse as number if possible
+              const numValue = Number(value);
+              params[key] = isNaN(numValue) ? value : numValue;
+            }
+          }
+        }
+        
+        console.log(`📥 Using generic data source mode: fetching from ${dataSourceUrl}${dataSourceParams ? ` with params: ${dataSourceParams}` : ''}...`);
+        
         inputDataResult = await fetchData({
           type: 'http',
-          url: `${notificationServiceUrl}/notifications`,
+          url: dataSourceUrl,
           method: 'GET',
-          params: { days }
+          params: Object.keys(params).length > 0 ? params : undefined
         });
-      } else {
-        throw new AppError(
-          'No data provided. Use dataId (decoupled) or inputData/dataSource/days (coupled).',
-          'MISSING_DATA',
-          400
-        );
       }
       
       // Determine data count for response

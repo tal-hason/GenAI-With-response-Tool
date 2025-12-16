@@ -110,7 +110,7 @@ export function validateInputData(inputData: any): { valid: boolean; error?: str
  * Validate generate request
  */
 export function validateGenerateRequest(req: Request): { valid: boolean; error?: string; code?: string } {
-  const { template, dataId, days, inputData } = req.body;
+  const { template, dataId, inputData } = req.body;
   
   // Validate template (required)
   const templateValidation = validateTemplate(template);
@@ -123,14 +123,6 @@ export function validateGenerateRequest(req: Request): { valid: boolean; error?:
     const dataIdValidation = validateDataId(dataId);
     if (!dataIdValidation.valid) {
       return { valid: false, error: dataIdValidation.error, code: 'INVALID_DATA_ID' };
-    }
-  }
-  
-  // If using legacy mode, validate days
-  if (days !== undefined) {
-    const daysValidation = validateDays(days);
-    if (!daysValidation.valid) {
-      return { valid: false, error: daysValidation.error, code: 'INVALID_DAYS' };
     }
   }
   
@@ -149,23 +141,13 @@ export function validateGenerateRequest(req: Request): { valid: boolean; error?:
  * Validate store data request
  */
 export function validateStoreDataRequest(req: Request): { valid: boolean; error?: string; code?: string } {
-  const { inputData, dataSource, days } = req.body;
+  const { inputData, dataSource } = req.body;
   
   // At least one data source must be provided
-  if (!inputData && !dataSource && days === undefined) {
-    return { 
-      valid: false, 
-      error: 'No data provided. Use inputData, dataSource, or days parameter.',
-      code: 'MISSING_DATA'
-    };
-  }
-  
-  // Validate days if provided
-  if (days !== undefined) {
-    const daysValidation = validateDays(days);
-    if (!daysValidation.valid) {
-      return { valid: false, error: daysValidation.error, code: 'INVALID_DAYS' };
-    }
+  // Generic data source mode (using env vars) is allowed if neither inputData nor dataSource is provided
+  if (!inputData && !dataSource) {
+    // Generic data source mode - will use DATA_SOURCE_URL and DATA_SOURCE_PARAMS from env
+    // This is valid, so we allow it
   }
   
   // Validate inputData if provided

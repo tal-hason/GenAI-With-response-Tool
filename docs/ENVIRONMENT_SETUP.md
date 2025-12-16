@@ -16,14 +16,16 @@ The application uses two mechanisms for configuration:
 | Variable | Required | Description | Default |
 |----------|----------|-------------|---------|
 | `GEMINI_API_KEY` | Yes | Gemini API key | - |
-| `NOTIFICATION_SERVICE_URL` | Yes* | Notification service URL | - |
+| `DATA_SOURCE_URL` | Yes* | Generic data source URL (must include full endpoint path, e.g., `https://api.example.com/notifications`) | - |
+| `DATA_SOURCE_PARAMS` | No* | Query parameters for data source (format: "key1=value1&key2=value2", e.g., "days=7") | - |
 | `PORT` | No | Server port | 3000 |
 | `GEMINI_MODEL` | No | Gemini model name | gemini-3-pro-preview |
 | `LOG_LEVEL` | No | Log level (DEBUG, INFO, WARN, ERROR) | INFO |
 | `LOG_FORMAT` | No | Log format (json or text) | text |
 | `NODE_ENV` | No | Node environment | production |
 
-*Required only if using legacy mode with `days` parameter
+*Required only if using generic data source mode (when no inputData or dataSource provided in requests)
+*Example: `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE_PARAMS="days=7"`
 
 ### Frontend
 

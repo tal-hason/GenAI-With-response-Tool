@@ -19,7 +19,7 @@ Before starting, ensure you have:
   ```
 
 - ✅ Gemini API key ([Get one here](https://ai.google.dev/))
-- ✅ Access to notification service (or use mock data)
+- ✅ Access to data source service (or use mock data)
 
 ## Step 1: Navigate to Project Directory
 
@@ -65,8 +65,14 @@ GEMINI_MODEL=gemini-3-pro-preview
 # Server Configuration (optional - defaults provided)
 PORT=3000
 
-# Notification Service (REQUIRED - use your service URL)
-NOTIFICATION_SERVICE_URL=https://notification-service.apps.cnv2.engineering.redhat.com
+# Generic Data Source (REQUIRED for generic data source mode - must include full endpoint path)
+# Example: https://notification-service.apps.cnv2.engineering.redhat.com/notifications
+DATA_SOURCE_URL=https://your-data-source.com/api/endpoint
+
+# Data Source Parameters (optional)
+# Query parameters for the data source, format: "key1=value1&key2=value2"
+# Example: "days=7" or "days=7&filter=active"
+DATA_SOURCE_PARAMS=days=7
 ```
 
 **Important**: Replace `your-actual-api-key-here` with your real Gemini API key!
@@ -194,8 +200,8 @@ curl http://localhost:3000/health
 2. Watch the backend terminal for logs:
 
    ```
-   📥 Fetching notifications for last 7 days...
-   ✅ Fetched X notifications
+   📥 Fetching data from generic data source...
+   ✅ Fetched X items
    🤖 Generating insights with Gemini...
    ✅ Found 1 function call(s)
    ✅ Final analysis saved to: output/final-analysis-executive-XXX.json
@@ -242,16 +248,18 @@ lsof -i :3000
 2. Check API key has proper permissions
 3. Verify you're using the correct model name
 
-### Notification Service Issues
+### Data Source Issues
 
-**Problem**: Failed to fetch notifications
+**Problem**: Failed to fetch data from generic data source
 
 **Solution**:
 
-1. Verify `NOTIFICATION_SERVICE_URL` is correct
-2. Check network connectivity
-3. Verify the service is accessible
-4. Check backend logs for specific error messages
+1. Verify `DATA_SOURCE_URL` is correct
+2. Verify `DATA_SOURCE_PARAMS` format is correct (e.g., "days=7")
+3. Check network connectivity
+4. Verify the service is accessible
+5. Check backend logs for specific error messages
+5. Verify `DATA_SOURCE_PARAMS` format is correct (e.g., "days=7")
 
 ## Alternative: Container Deployment
 
@@ -272,7 +280,8 @@ cd backend
 podman run -d \
   -p 3000:3000 \
   -e GEMINI_API_KEY=your-key \
-  -e NOTIFICATION_SERVICE_URL=https://your-service.com \
+  -e DATA_SOURCE_URL=https://your-data-source.com/api/endpoint \
+  -e DATA_SOURCE_PARAMS=days=7 \
   --name genai-backend \
   genai-poc-backend:latest
 
@@ -321,11 +330,11 @@ Once everything is working:
 You can test the API directly with curl:
 
 ```bash
+# Generic data source mode (uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment)
 curl -X POST http://localhost:3000/api/generate \
   -H "Content-Type: application/json" \
   -d '{
-    "template": "executive",
-    "days": 7
+    "template": "executive"
   }'
 ```
 

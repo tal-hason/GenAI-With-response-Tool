@@ -19,11 +19,8 @@ export const GenAIPOC: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [template, setTemplate] = useState<string>('executive');
   
-  // Input mode: 'legacy' (days), 'decoupled' (dataId), or 'direct' (inputData)
-  const [inputMode, setInputMode] = useState<'legacy' | 'decoupled' | 'direct'>('legacy');
-  
-  // Legacy mode
-  const [days, setDays] = useState<number>(7);
+  // Input mode: 'generic' (uses env var), 'decoupled' (dataId), or 'direct' (inputData)
+  const [inputMode, setInputMode] = useState<'generic' | 'decoupled' | 'direct'>('generic');
   
   // Decoupled mode
   const [dataId, setDataId] = useState<string>('');
@@ -67,8 +64,8 @@ export const GenAIPOC: React.FC = () => {
           return;
         }
       } else {
-        // Legacy mode
-        request.days = days;
+        // Generic data source mode - no additional parameters needed
+        // Backend will use DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment variables
       }
       
       const response = await generateInsights(request);
@@ -113,27 +110,21 @@ export const GenAIPOC: React.FC = () => {
           <select
             id="inputMode"
             value={inputMode}
-            onChange={(e) => setInputMode(e.target.value as 'legacy' | 'decoupled' | 'direct')}
+            onChange={(e) => setInputMode(e.target.value as 'generic' | 'decoupled' | 'direct')}
             disabled={loading}
           >
-            <option value="legacy">Legacy (Days)</option>
+            <option value="generic">Generic Data Source</option>
             <option value="decoupled">Decoupled (Data ID)</option>
             <option value="direct">Direct (JSON)</option>
           </select>
         </div>
 
-        {inputMode === 'legacy' && (
+        {inputMode === 'generic' && (
           <div className="control-group">
-            <label htmlFor="days">Days:</label>
-            <input
-              id="days"
-              type="number"
-              min="1"
-              max="30"
-              value={days}
-              onChange={(e) => setDays(parseInt(e.target.value) || 7)}
-              disabled={loading}
-            />
+            <label htmlFor="generic-info">Generic Data Source Mode:</label>
+            <small style={{ fontSize: '0.8em', color: '#7f8c8d', display: 'block', marginTop: '5px' }}>
+              Uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from backend environment
+            </small>
           </div>
         )}
 

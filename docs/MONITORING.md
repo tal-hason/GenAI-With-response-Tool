@@ -292,7 +292,7 @@ kubectl logs -n genai-poc -l app=genai-poc-backend | jq '.level == "ERROR"'
 
 - Review error types in metrics
 - Check logs for error details
-- Verify external service connectivity (Gemini API, notification service)
+- Verify external service connectivity (Gemini API, data source service)
 
 ## See Also
 

@@ -9,7 +9,7 @@ This POC validates a solution to a common problem: AI models sometimes return JS
 ## Features
 
 - **Function Calling Integration**: Uses Gemini 3 API's function calling feature to enforce output structure
-- **Real-time Data Fetching**: Fetches latest notification data from external API on each generation
+- **Flexible Data Fetching**: Fetches data from configurable data sources (HTTP endpoints, direct input, or stored data)
 - **Template Support**: Supports multiple template types (executive, technical, mixed, bundle-flow)
 - **Schema Validation**: Validates AI responses against template-specific schemas
 - **Fallback Handling**: Gracefully handles cases where AI doesn't call the function
@@ -32,21 +32,21 @@ graph TB
     
     subgraph Backend[Backend API - Express + Node.js]
         API[Express Server]
-        NF[Notification Fetcher]
+        DF[Data Fetcher]
         GC[Gemini Client]
         FH[Function Handler]
     end
     
     subgraph External[External Services]
-        NS[Notification Service API]
+        DS[Data Source API]
         GA[Gemini 3 API]
     end
     
     UI -->|POST /api/generate| API
-    API -->|GET /notifications?days=7| NF
-    NF -->|HTTP Request| NS
-    NS -->|JSON Response| NF
-    NF -->|Data| API
+    API -->|GET <DATA_SOURCE_URL>?<DATA_SOURCE_PARAMS>| DF
+    DF -->|HTTP Request| DS
+    DS -->|JSON Response| DF
+    DF -->|Data| API
     API -->|generateContent| GC
     GC -->|API Call| GA
     GA -->|Function Call Response| GC
@@ -120,11 +120,13 @@ cp .env.example .env
 
 Required variables:
 - `GEMINI_API_KEY` - Your Gemini API key (required)
-- `NOTIFICATION_SERVICE_URL` - Notification service URL (required for legacy mode)
+- `DATA_SOURCE_URL` - Generic data source URL with full endpoint path (required for generic data source mode)
+  - Example: `https://api.example.com/notifications` (must include the endpoint path)
 
 Optional variables:
 - `PORT` - Server port (default: 3000)
 - `GEMINI_MODEL` - Model name (default: gemini-3-pro-preview)
+- `DATA_SOURCE_PARAMS` - Query parameters for data source, format: "key1=value1&key2=value2" (e.g., "days=7")
 - `LOG_LEVEL` - Log level: DEBUG, INFO, WARN, ERROR (default: INFO)
 - `LOG_FORMAT` - Log format: json or text (default: text)
 
@@ -146,7 +148,10 @@ Optional variables:
 ## Usage
 
 1. Select a template type (executive, technical, mixed, or bundle-flow)
-2. Set the number of days of notifications to fetch
+2. Choose input mode:
+   - **Generic Data Source Mode**: Uses `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from backend environment
+   - **Decoupled Mode**: Use a data ID from `/api/data` endpoint
+   - **Direct Mode**: Provide JSON data directly
 3. Click "Generate Insights"
 4. Wait for the AI to process and return results
 5. View the formatted results in the UI
@@ -165,15 +170,16 @@ Generate insights using AI with function calling.
 }
 ```
 
-**Request Body (Coupled Mode - Backward Compatible):**
+**Request Body (Generic Data Source Mode - Uses Environment Variables):**
 ```json
 {
-  "template": "executive",
-  "days": 7
+  "template": "executive"
 }
 ```
+Note: Generic data source mode uses `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from backend environment.
+Example: `DATA_SOURCE_URL="https://api.example.com/notifications"`, `DATA_SOURCE_PARAMS="days=7"`
 
-Or with direct input:
+**Request Body (Coupled Mode - Direct Input):**
 ```json
 {
   "template": "executive",
@@ -266,8 +272,8 @@ Application metrics endpoint.
 
 ## How It Works
 
-1. **Data Fetching**: Backend fetches latest notifications from the notification service
-2. **Prompt Building**: System builds a prompt with the notification data and instructions
+1. **Data Fetching**: Backend fetches data from the configured data source (using `DATA_SOURCE_URL` and `DATA_SOURCE_PARAMS` from environment, or from request body)
+2. **Prompt Building**: System builds a prompt with the fetched data and instructions
 3. **Function Declaration**: A function declaration is created with the expected schema
 4. **AI Generation**: Gemini API is called with the prompt and function declaration
 5. **Function Call Extraction**: The response is parsed to extract function calls
@@ -349,11 +355,19 @@ MIT License - see LICENSE file for details
 ### Backend API Call
 
 ```bash
+# Generic data source mode (uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment)
+curl -X POST http://localhost:3000/api/generate \
+  -H "Content-Type: application/json" \
+  -d '{
+    "template": "executive"
+  }'
+
+# Decoupled mode
 curl -X POST http://localhost:3000/api/generate \
   -H "Content-Type: application/json" \
   -d '{
     "template": "executive",
-    "days": 7
+    "dataId": "data-1234567890-abc123"
   }'
 ```
 
@@ -420,7 +434,7 @@ console.log(result.insights);
 **Solutions**:
 - Increase timeout in frontend API client (default: 5 minutes)
 - Check network connectivity
-- Verify notification service is accessible
+- Verify data source service is accessible (check `DATA_SOURCE_URL` configuration)
 - Check Gemini API status
 
 ## Contributing

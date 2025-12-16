@@ -22,6 +22,7 @@ export interface FinalAnalysisResult {
  * Request body for generation endpoint
  * 
  * Supports both coupled (direct) and decoupled (dataId) modes
+ * Generic data source mode uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS environment variables
  */
 export interface GenerateRequest {
   template: string;
@@ -29,10 +30,8 @@ export interface GenerateRequest {
   // DECOUPLED MODE: Reference to stored data
   dataId?: string;
   
-  // COUPLED MODE: Direct data specification (backward compatible)
-  // Legacy support - if provided, uses HTTP GET with days parameter
-  days?: number;
-  // New generic data source configuration
+  // COUPLED MODE: Direct data specification
+  // Generic data source configuration
   dataSource?: {
     type: 'http' | 'json' | 'file' | 'inline';
     url?: string;
@@ -47,10 +46,15 @@ export interface GenerateRequest {
   inputData?: any;
   // Label for the data in prompts (default: 'Data')
   dataLabel?: string;
+  // Generic data source mode: If no dataId, inputData, or dataSource provided,
+  // uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment
 }
 
 /**
  * Request body for data storage endpoint
+ * 
+ * Generic data source mode: If no inputData or dataSource provided,
+ * uses DATA_SOURCE_URL and DATA_SOURCE_PARAMS from environment
  */
 export interface StoreDataRequest {
   // Direct JSON input
@@ -66,8 +70,6 @@ export interface StoreDataRequest {
     filePath?: string;
     data?: any;
   };
-  // Legacy support
-  days?: number;
   // TTL in milliseconds (default: 1 hour)
   ttl?: number;
 }

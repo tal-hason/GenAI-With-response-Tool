@@ -12,7 +12,8 @@ process.env.LOG_LEVEL = 'ERROR'; // Reduce log noise in tests
 // Mock environment variables for tests
 process.env.GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'test-api-key';
 process.env.GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3-pro-preview';
-process.env.NOTIFICATION_SERVICE_URL = process.env.NOTIFICATION_SERVICE_URL || 'http://localhost:9999';
+process.env.DATA_SOURCE_URL = process.env.DATA_SOURCE_URL || 'http://localhost:9999/api/data';
+process.env.DATA_SOURCE_PARAMS = process.env.DATA_SOURCE_PARAMS || 'days=7';
 
 // Increase timeout for integration tests
 jest.setTimeout(30000);

@@ -23,7 +23,12 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
     }));
   };
 
-  const formatJSON = (obj: any, depth: number = 0): React.ReactNode => {
+  // Helper to check if a key is expanded (defaults to true)
+  const isExpanded = (key: string): boolean => {
+    return expanded[key] !== false; // Default to true (expanded) unless explicitly set to false
+  };
+
+  const formatJSON = (obj: any, depth: number = 0, path: string = 'root'): React.ReactNode => {
     if (obj === null) return <span className="json-null">null</span>;
     if (obj === undefined) return <span className="json-undefined">undefined</span>;
     
@@ -38,8 +43,8 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
     if (Array.isArray(obj)) {
       if (obj.length === 0) return <span className="json-empty">[]</span>;
       
-      const key = `array-${depth}-${Math.random()}`;
-      const isExpanded = expanded[key];
+      const key = `${path}-array`;
+      const expandedState = isExpanded(key);
       
       return (
         <div className="json-array">
@@ -47,19 +52,19 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
             className="json-toggle"
             onClick={() => toggleExpand(key)}
           >
-            {isExpanded ? '▼' : '▶'} [
+            {expandedState ? '▼' : '▶'} [
           </span>
-          {isExpanded && (
+          {expandedState && (
             <div className="json-content">
               {obj.map((item, index) => (
                 <div key={index} className="json-item">
-                  {formatJSON(item, depth + 1)}
+                  {formatJSON(item, depth + 1, `${path}[${index}]`)}
                   {index < obj.length - 1 && ','}
                 </div>
               ))}
             </div>
           )}
-          {!isExpanded && <span className="json-collapsed">... {obj.length} items</span>}
+          {!expandedState && <span className="json-collapsed">... {obj.length} items</span>}
           <span>]</span>
         </div>
       );
@@ -69,8 +74,8 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
       const keys = Object.keys(obj);
       if (keys.length === 0) return <span className="json-empty">{'{}'}</span>;
       
-      const key = `object-${depth}-${Math.random()}`;
-      const isExpanded = expanded[key];
+      const key = `${path}-object`;
+      const expandedState = isExpanded(key);
       
       return (
         <div className="json-object">
@@ -78,20 +83,20 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
             className="json-toggle"
             onClick={() => toggleExpand(key)}
           >
-            {isExpanded ? '▼' : '▶'} {'{'}
+            {expandedState ? '▼' : '▶'} {'{'}
           </span>
-          {isExpanded && (
+          {expandedState && (
             <div className="json-content">
               {keys.map((k, index) => (
                 <div key={k} className="json-item">
                   <span className="json-key">"{k}":</span>{' '}
-                  {formatJSON(obj[k], depth + 1)}
+                  {formatJSON(obj[k], depth + 1, `${path}.${k}`)}
                   {index < keys.length - 1 && ','}
                 </div>
               ))}
             </div>
           )}
-          {!isExpanded && <span className="json-collapsed">... {keys.length} keys</span>}
+          {!expandedState && <span className="json-collapsed">... {keys.length} keys</span>}
           <span>{'}'}</span>
         </div>
       );
@@ -119,7 +124,7 @@ export const ResultViewer: React.FC<ResultViewerProps> = ({ result }) => {
       
       <div className="result-content">
         <div className="json-viewer">
-          {formatJSON(result.insights)}
+          {formatJSON(result.insights, 0, 'insights')}
         </div>
       </div>
       

@@ -16,13 +16,21 @@ if ! $KUBECTL get namespace "$NAMESPACE" &> /dev/null; then
     $KUBECTL create namespace "$NAMESPACE"
 fi
 
-# Apply backend resources
-echo "Deploying backend..."
-$KUBECTL apply -f k8s/base/backend/ -n "$NAMESPACE"
-
-# Apply frontend resources
-echo "Deploying frontend..."
-$KUBECTL apply -f k8s/base/frontend/ -n "$NAMESPACE"
+# Check if Kustomize is available (kubectl 1.14+)
+if $KUBECTL version --client --short 2>/dev/null | grep -q "v1.1[4-9]\|v[2-9]"; then
+    echo "Using Kustomize for deployment..."
+    # Update namespace in kustomization if needed
+    $KUBECTL apply -k k8s/base/ -n "$NAMESPACE"
+else
+    echo "Using direct apply (Kustomize not available)..."
+    # Apply backend resources
+    echo "Deploying backend..."
+    $KUBECTL apply -f k8s/base/backend/ -n "$NAMESPACE"
+    
+    # Apply frontend resources
+    echo "Deploying frontend..."
+    $KUBECTL apply -f k8s/base/frontend/ -n "$NAMESPACE"
+fi
 
 # Wait for deployments
 echo "Waiting for deployments to be ready..."

@@ -16,18 +16,26 @@ if ! $OC get project "$NAMESPACE" &> /dev/null; then
     $OC new-project "$NAMESPACE"
 fi
 
-# Apply backend resources
-echo "Deploying backend..."
-$OC apply -f k8s/base/backend/ -n "$NAMESPACE"
-
-# Apply frontend resources
-echo "Deploying frontend..."
-$OC apply -f k8s/base/frontend/ -n "$NAMESPACE"
-
-# Apply OpenShift-specific resources
-echo "Deploying OpenShift routes..."
-$OC apply -f k8s/openshift/backend/ -n "$NAMESPACE"
-$OC apply -f k8s/openshift/frontend/ -n "$NAMESPACE"
+# Check if Kustomize is available (kubectl/oc 1.14+)
+if $OC version --client 2>/dev/null | grep -q "v1.1[4-9]\|v[2-9]"; then
+    echo "Using Kustomize for deployment..."
+    # Apply OpenShift overlay (includes base + patches + routes)
+    $OC apply -k k8s/openshift/ -n "$NAMESPACE"
+else
+    echo "Using direct apply (Kustomize not available)..."
+    # Apply backend resources
+    echo "Deploying backend..."
+    $OC apply -f k8s/base/backend/ -n "$NAMESPACE"
+    
+    # Apply frontend resources
+    echo "Deploying frontend..."
+    $OC apply -f k8s/base/frontend/ -n "$NAMESPACE"
+    
+    # Apply OpenShift-specific resources
+    echo "Deploying OpenShift routes..."
+    $OC apply -f k8s/openshift/backend/ -n "$NAMESPACE"
+    $OC apply -f k8s/openshift/frontend/ -n "$NAMESPACE"
+fi
 
 # Wait for deployments
 echo "Waiting for deployments to be ready..."
