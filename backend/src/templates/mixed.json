@@ -1,0 +1,35 @@
+{
+  "name": "mixed",
+  "description": "Mixed template combining business and technical insights",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "enum": ["executive", "technical", "mixed", "bundle-flow"],
+        "description": "Template type for validation"
+      },
+      "conversationId": {
+        "type": "string",
+        "description": "Optional conversation identifier"
+      },
+      "insights": {
+        "type": "object",
+        "description": "Mixed template insights. Must include generalState object.",
+        "properties": {
+          "generalState": {
+            "type": "object",
+            "description": "General state summary"
+          },
+          "mixedState": {
+            "type": "object",
+            "description": "Mixed business and technical state"
+          }
+        }
+      }
+    },
+    "required": ["template", "insights"]
+  },
+  "prompt": "Balance business context with technical details. Provide both strategic insights and technical depth. Connect business impact to technical root causes.",
+  "systemInstruction": "You are a mixed insights analyst. Your analysis should bridge business and technical perspectives, providing both strategic and detailed technical insights."
+}

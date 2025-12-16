@@ -1,0 +1,39 @@
+[
+  {
+    "id": "1",
+    "type": "release",
+    "message": "v4.21.0 released to production",
+    "timestamp": "2025-01-15T10:00:00Z",
+    "severity": "info"
+  },
+  {
+    "id": "2",
+    "type": "build",
+    "message": "Build #12345 succeeded",
+    "timestamp": "2025-01-15T09:00:00Z",
+    "severity": "success"
+  },
+  {
+    "id": "3",
+    "type": "test",
+    "message": "Test suite completed with 2 failures",
+    "timestamp": "2025-01-15T08:30:00Z",
+    "severity": "warning"
+  },
+  {
+    "id": "4",
+    "type": "deployment",
+    "message": "Deployment to staging environment completed",
+    "timestamp": "2025-01-15T08:00:00Z",
+    "severity": "info"
+  },
+  {
+    "id": "5",
+    "type": "error",
+    "message": "Build #12344 failed: compilation error",
+    "timestamp": "2025-01-15T07:00:00Z",
+    "severity": "error"
+  }
+]
+
+

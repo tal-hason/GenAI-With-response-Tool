@@ -1,0 +1,108 @@
+{
+  "executive_template_example": {
+    "template": "executive",
+    "insights": {
+      "generalState": {
+        "summary": "Release pipeline is operating normally",
+        "status": "operational",
+        "healthScore": 85,
+        "trend": "stable"
+      },
+      "categories": [
+        {
+          "id": "builds",
+          "title": "Build Status",
+          "summary": "All recent builds successful",
+          "severity": "low",
+          "count": 15
+        },
+        {
+          "id": "tests",
+          "title": "Test Results",
+          "summary": "Minor test failures detected",
+          "severity": "medium",
+          "count": 2
+        }
+      ]
+    },
+    "timestamp": "2025-01-15T10:00:00.000Z"
+  },
+  "technical_template_example": {
+    "template": "technical",
+    "insights": {
+      "generalState": {
+        "summary": "Technical metrics within normal ranges"
+      },
+      "technicalMetrics": {
+        "buildSuccessRate": 95.5,
+        "deploymentSuccessRate": 98.2,
+        "averageBuildTime": 1250,
+        "testCoverage": 78.5,
+        "systemHealth": "healthy"
+      }
+    },
+    "timestamp": "2025-01-15T10:00:00.000Z"
+  },
+  "mixed_template_example": {
+    "template": "mixed",
+    "insights": {
+      "generalState": {
+        "summary": "Mixed business and technical overview",
+        "businessMetrics": {
+          "releaseVelocity": "On track",
+          "riskLevel": "low"
+        },
+        "technicalMetrics": {
+          "systemHealth": "operational",
+          "performance": "optimal"
+        }
+      },
+      "mixedState": {
+        "overallStatus": "healthy",
+        "recommendations": ["Continue monitoring", "Address minor test failures"]
+      }
+    },
+    "timestamp": "2025-01-15T10:00:00.000Z"
+  },
+  "bundle_flow_template_example": {
+    "template": "bundle-flow",
+    "insights": {
+      "version": "v4.21.0",
+      "bundles": [
+        {
+          "bundleId": "v4.21.0.rhel9-1",
+          "status": "released",
+          "stages": ["build", "test", "deploy"],
+          "timestamp": "2025-01-15T10:00:00Z"
+        }
+      ],
+      "processInsights": {
+        "totalBundles": 1,
+        "completedBundles": 1,
+        "blockedBundles": 0
+      }
+    },
+    "timestamp": "2025-01-15T10:00:00.000Z"
+  },
+  "error_response_example": {
+    "success": false,
+    "error": "Invalid insights structure: Executive template requires generalState or categories",
+    "template": "executive"
+  },
+  "function_call_example": {
+    "functionCall": {
+      "name": "ai_insights_finalAnalysis",
+      "args": {
+        "template": "executive",
+        "insights": {
+          "generalState": {
+            "summary": "Example state"
+          },
+          "categories": []
+        }
+      }
+    }
+  }
+}
+
+

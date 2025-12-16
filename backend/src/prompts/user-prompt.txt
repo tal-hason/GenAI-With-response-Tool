@@ -1,0 +1,24 @@
+# PHASE 2: GENERATE FINAL ANALYSIS
+
+You have received the following input data:
+
+{dataContext}
+
+## YOUR TASK
+
+Analyze this data and generate comprehensive insights using the {template} template format.
+
+## CRITICAL: MANDATORY FUNCTION CALL
+
+**YOU MUST call the 'ai_insights_finalAnalysis' function to submit your analysis.**
+
+**DO NOT return JSON directly in your response.**
+**DO NOT generate text responses.**
+**YOU MUST call the function with your insights as parameters.**
+
+The function expects:
+- template: "{template}"
+- insights: Your complete analysis in the {template} template structure
+
+If you return JSON directly instead of calling the function, the system will FAIL.
+

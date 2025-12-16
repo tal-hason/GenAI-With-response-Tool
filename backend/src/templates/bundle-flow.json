@@ -1,0 +1,43 @@
+{
+  "name": "bundle-flow",
+  "description": "Bundle-flow template for version and bundle tracking insights",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "enum": ["executive", "technical", "mixed", "bundle-flow"],
+        "description": "Template type for validation"
+      },
+      "conversationId": {
+        "type": "string",
+        "description": "Optional conversation identifier"
+      },
+      "insights": {
+        "type": "object",
+        "description": "Bundle-flow template insights. Must include version (string) and bundles (array).",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "Version identifier"
+          },
+          "bundles": {
+            "type": "array",
+            "description": "Array of bundle flow data",
+            "items": {
+              "type": "object",
+              "description": "A bundle object containing id, status, builds, tests, deployments, and issues fields."
+            }
+          },
+          "processInsights": {
+            "type": "object",
+            "description": "Process insights and analysis"
+          }
+        }
+      }
+    },
+    "required": ["template", "insights"]
+  },
+  "prompt": "Focus on version tracking, bundle flow, release pipeline status, and process insights. Track builds, tests, deployments, and identify bottlenecks in the release process.",
+  "systemInstruction": "You are a release process analyst. Your analysis should track version flows, bundle status, and identify process improvements in the release pipeline."
+}

@@ -1,0 +1,314 @@
+/**
+ * GenAI POC Component Styles
+ * 
+ * Responsive styling for the GenAI POC application.
+ */
+
+.genai-poc-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.genai-poc-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.genai-poc-header h1 {
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+.genai-poc-header p {
+  color: #7f8c8d;
+  font-size: 1rem;
+}
+
+.genai-poc-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-group label {
+  font-weight: 500;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.control-group select,
+.control-group input {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  min-width: 150px;
+}
+
+.control-group select:disabled,
+.control-group input:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.generate-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.generate-button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.generate-button:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.button-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.status-indicator {
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-indicator.loading {
+  background-color: #e8f4f8;
+  color: #2980b9;
+}
+
+.status-indicator.error {
+  background-color: #fee;
+  color: #c0392b;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(41, 128, 185, 0.3);
+  border-top-color: #2980b9;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-icon {
+  font-size: 1.2rem;
+}
+
+.result-viewer {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.result-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.result-header h2 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.result-metadata {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.metadata-item {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.metadata-item strong {
+  color: #2c3e50;
+  margin-right: 0.5rem;
+}
+
+.result-content {
+  margin-bottom: 1rem;
+}
+
+.json-viewer {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  padding: 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.json-toggle {
+  cursor: pointer;
+  user-select: none;
+  color: #3498db;
+  font-weight: bold;
+}
+
+.json-toggle:hover {
+  color: #2980b9;
+}
+
+.json-key {
+  color: #8e44ad;
+  font-weight: bold;
+}
+
+.json-string {
+  color: #27ae60;
+}
+
+.json-number {
+  color: #e67e22;
+}
+
+.json-null {
+  color: #95a5a6;
+  font-style: italic;
+}
+
+.json-undefined {
+  color: #95a5a6;
+  font-style: italic;
+}
+
+.json-empty {
+  color: #95a5a6;
+}
+
+.json-collapsed {
+  color: #7f8c8d;
+  font-style: italic;
+  margin-left: 0.5rem;
+}
+
+.json-content {
+  margin-left: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.json-item {
+  margin-bottom: 0.25rem;
+}
+
+.json-object,
+.json-array {
+  margin: 0.25rem 0;
+}
+
+.result-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.copy-button {
+  padding: 0.5rem 1rem;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.copy-button:hover {
+  background-color: #229954;
+}
+
+.error-message {
+  background-color: #fee;
+  border: 1px solid #fcc;
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.error-message h3 {
+  color: #c0392b;
+  margin-bottom: 0.5rem;
+}
+
+.error-message p {
+  color: #7f8c8d;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .genai-poc-container {
+    padding: 1rem;
+  }
+
+  .genai-poc-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-group select,
+  .control-group input {
+    width: 100%;
+  }
+
+  .generate-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .result-metadata {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+

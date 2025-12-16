@@ -1,0 +1,81 @@
+{
+  "template": "bundle-flow",
+  "insights": {
+    "processInsights": {
+      "infrastructureHealth": "degraded",
+      "bottlenecks": [
+        "Persistent authentication failures (401 Unauthorized) in Build Status Updater for Jenkins CPaaS",
+        "Stale flow in v4-17 candidate channel (3 days without update)"
+      ],
+      "summary": "Release pipelines are functioning with successful promotions for v4.17 and v4.20. However, the monitoring infrastructure is severely impacted by authentication errors with the CPaaS Jenkins API, causing repeated failures in the Build Status Updater."
+    },
+    "bundles": [
+      {
+        "id": "v4.17.38.rhel9-3",
+        "issues": [
+          {
+            "timestamp": "2025-12-10T21:05:38.106Z",
+            "message": "Stage stage in channel candidate (v4-17) has not been updated for 3 days",
+            "type": "stale_warning",
+            "severity": "medium"
+          }
+        ],
+        "status": "success",
+        "tests": [
+          {
+            "status": "passed",
+            "type": "gating",
+            "timestamp": "2025-12-11T17:25:03.815Z"
+          }
+        ],
+        "deployments": [
+          {
+            "timestamp": "2025-12-11T17:25:03.815Z",
+            "details": "Promoted to candidate channel",
+            "environment": "candidate-release",
+            "status": "success"
+          }
+        ],
+        "builds": [
+          {
+            "status": "success",
+            "timestamp": "2025-12-11T17:25:03.815Z",
+            "id": "cnv-fbc-v4-17-psgpz"
+          }
+        ]
+      },
+      {
+        "deployments": [
+          {
+            "environment": "nightly-prod",
+            "timestamp": "2025-12-10T02:19:13.160Z",
+            "status": "success",
+            "details": "Promoted to nightly-prod channel"
+          }
+        ],
+        "id": "v4.20.3.rhel9-24",
+        "status": "success",
+        "builds": [
+          {
+            "id": "cnv-fbc-v4-20-v5t6t",
+            "timestamp": "2025-12-10T02:19:13.160Z",
+            "status": "success"
+          }
+        ]
+      },
+      {
+        "status": "success",
+        "id": "kubevirt-plugin-v4.21",
+        "builds": [
+          {
+            "id": "kubevirt-plugin-v4.21.01kchdrk77anpybygfprn7k90c.6451c0b",
+            "timestamp": "2025-12-15T16:51:45.684Z",
+            "status": "success"
+          }
+        ]
+      }
+    ],
+    "version": "1.0.0"
+  },
+  "timestamp": "2025-12-16T10:00:49.103Z"
+}

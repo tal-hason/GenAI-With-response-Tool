@@ -1,0 +1,35 @@
+{
+  "name": "technical",
+  "description": "Technical template for detailed technical metrics and measurements",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "enum": ["executive", "technical", "mixed", "bundle-flow"],
+        "description": "Template type for validation"
+      },
+      "conversationId": {
+        "type": "string",
+        "description": "Optional conversation identifier"
+      },
+      "insights": {
+        "type": "object",
+        "description": "Technical template insights. Must include technicalMetrics object.",
+        "properties": {
+          "generalState": {
+            "type": "object",
+            "description": "General state summary"
+          },
+          "technicalMetrics": {
+            "type": "object",
+            "description": "Technical metrics and measurements"
+          }
+        }
+      }
+    },
+    "required": ["template", "insights"]
+  },
+  "prompt": "Focus on technical metrics, system performance, detailed measurements, and technical root cause analysis. Provide specific numbers, thresholds, and technical recommendations.",
+  "systemInstruction": "You are a technical insights analyst. Your analysis should be detailed, metrics-focused, and provide technical depth for engineering teams."
+}

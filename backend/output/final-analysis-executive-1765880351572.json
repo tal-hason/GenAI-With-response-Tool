@@ -1,0 +1,40 @@
+{
+  "template": "executive",
+  "insights": {
+    "categories": [
+      {
+        "id": "infra-auth-failure",
+        "summary": "Persistent authentication failures connecting to Jenkins CPaaS API.",
+        "severity": "Critical",
+        "title": "Infrastructure & Integration Health",
+        "recommendations": [
+          "Verify validity of the CPaaS API user and regenerate API tokens immediately.",
+          "Check service account permissions on the Jenkins instance.",
+          "Implement exponential backoff or circuit breakers for the updater to reduce log noise during outages."
+        ],
+        "details": "Recurring '401 Unauthorized' errors and 'API user not accessible' messages indicate a broken integration between the Build Status Updater and the Jenkins CPaaS environment. This failure prevents automated status updates, reducing visibility into build health."
+      },
+      {
+        "recommendations": [
+          "Investigate the v4-17 candidate stage for stalled promotions.",
+          "Confirm if the stale commit is intentional (freeze) or a process failure."
+        ],
+        "title": "Release Pipeline Velocity",
+        "severity": "Medium",
+        "summary": "Active release pipelines with isolated bottlenecks in candidate stages.",
+        "id": "pipeline-velocity",
+        "details": "Release pipelines for v4.17, v4.20, and v4.21 are active with successful promotions (e.g., v4.17.38, v4.20.3). However, a 'stale commit' warning for v4-17 candidate stage indicates a potential blockage or lack of updates for over 3 days."
+      }
+    ],
+    "generalState": {
+      "keyMetrics": {
+        "primary_failure": "Jenkins CPaaS Auth (401 Errors)",
+        "active_versions": "v4.17, v4.20, v4.21",
+        "total_volume": "2045 Notifications"
+      },
+      "summary": "While core release pipelines remain active, critical tooling integrations are failing due to persistent authentication errors. This loss of observability puts operational awareness at risk until the Jenkins CPaaS API access is restored.",
+      "overallStatus": "At Risk"
+    }
+  },
+  "timestamp": "2025-12-16T10:19:11.572Z"
+}

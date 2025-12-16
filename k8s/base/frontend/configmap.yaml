@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: genai-poc-frontend-config
+  labels:
+    app: genai-poc-frontend
+    component: frontend
+data:
+  # Backend service URL (use service name for internal communication)
+  VITE_API_URL: "http://genai-poc-backend:3000"
+

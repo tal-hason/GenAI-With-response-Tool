@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: genai-poc-backend-config
+  labels:
+    app: genai-poc-backend
+    component: backend
+data:
+  PORT: "3000"
+  GEMINI_MODEL: "gemini-3-pro-preview"
+  LOG_LEVEL: "INFO"
+

@@ -1,0 +1,17 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: genai-poc-backend
+  labels:
+    app: genai-poc-backend
+    component: backend
+spec:
+  to:
+    kind: Service
+    name: genai-poc-backend
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect
+

@@ -1,0 +1,39 @@
+{
+  "name": "executive",
+  "description": "Executive template for high-level business insights and summaries",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "enum": ["executive", "technical", "mixed", "bundle-flow"],
+        "description": "Template type for validation"
+      },
+      "conversationId": {
+        "type": "string",
+        "description": "Optional conversation identifier"
+      },
+      "insights": {
+        "type": "object",
+        "description": "Executive template insights. Must include generalState object with overallStatus, keyMetrics, and summary. Optionally include categories array.",
+        "properties": {
+          "generalState": {
+            "type": "object",
+            "description": "General state summary with business metrics. Should include overallStatus, keyMetrics, and summary fields."
+          },
+          "categories": {
+            "type": "array",
+            "description": "Array of categorized insights. Each category should have id, title, summary, severity, details, and recommendations.",
+            "items": {
+              "type": "object",
+              "description": "A category object with id, title, summary, severity, details, and recommendations fields."
+            }
+          }
+        }
+      }
+    },
+    "required": ["template", "insights"]
+  },
+  "prompt": "Focus on high-level business impact, executive summaries, and actionable recommendations. Prioritize clarity and strategic insights over technical details.",
+  "systemInstruction": "You are an executive insights analyst. Your analysis should be business-focused, clear, and actionable for leadership decision-making."
+}
